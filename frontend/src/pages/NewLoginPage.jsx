@@ -16,6 +16,7 @@ const LoginPage = () => {
   const [phoneNumber, setPhoneNumber] = useState('');
   const [otp, setOtp] = useState('');
   const [loading, setLoading] = useState(false);
+  const [ageVerified, setAgeVerified] = useState(false);
 
   const handleSendOTP = async (e) => {
     e.preventDefault();
