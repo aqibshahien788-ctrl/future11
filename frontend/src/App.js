@@ -1,23 +1,83 @@
 import "./App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { AuthProvider, useAuth } from "./contexts/AuthContext";
 import HomePage from "./pages/HomePage";
+import LoginPage from "./pages/LoginPage";
+import ProfilePage from "./pages/ProfilePage";
 import MatchesPage from "./pages/MatchesPage";
 import CreateTeamPage from "./pages/CreateTeamPage";
 import ContestsPage from "./pages/ContestsPage";
 import { Toaster } from "./components/ui/toaster";
 
+// Protected Route wrapper
+const ProtectedRoute = ({ children }) => {
+  const { isAuthenticated, loading } = useAuth();
+
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center min-h-screen">
+        <p className="text-gray-600">Loading...</p>
+      </div>
+    );
+  }
+
+  if (!isAuthenticated) {
+    return <Navigate to="/login" replace />;
+  }
+
+  return children;
+};
+
+function AppRoutes() {
+  return (
+    <Routes>
+      <Route path="/" element={<HomePage />} />
+      <Route path="/login" element={<LoginPage />} />
+      <Route
+        path="/profile"
+        element={
+          <ProtectedRoute>
+            <ProfilePage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/matches"
+        element={
+          <ProtectedRoute>
+            <MatchesPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/match/:matchId"
+        element={
+          <ProtectedRoute>
+            <CreateTeamPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/contests/:matchId"
+        element={
+          <ProtectedRoute>
+            <ContestsPage />
+          </ProtectedRoute>
+        }
+      />
+    </Routes>
+  );
+}
+
 function App() {
   return (
     <div className="App">
       <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/matches" element={<MatchesPage />} />
-          <Route path="/match/:matchId" element={<CreateTeamPage />} />
-          <Route path="/contests/:matchId" element={<ContestsPage />} />
-        </Routes>
+        <AuthProvider>
+          <AppRoutes />
+          <Toaster />
+        </AuthProvider>
       </BrowserRouter>
-      <Toaster />
     </div>
   );
 }
