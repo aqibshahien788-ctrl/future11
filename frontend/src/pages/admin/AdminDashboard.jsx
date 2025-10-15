@@ -84,6 +84,7 @@ const AdminDashboard = () => {
               <Button onClick={() => navigate('/admin/matches')}>Matches</Button>
               <Button onClick={() => navigate('/admin/contests')}>Contests</Button>
               <Button onClick={() => navigate('/admin/users')}>Users</Button>
+              <Button onClick={() => navigate('/admin/payments')}>Payment Requests</Button>
               <Button onClick={() => navigate('/admin/withdrawals')}>Withdrawals</Button>
               <Button variant="outline" onClick={() => navigate('/matches')}>Back to App</Button>
             </div>
