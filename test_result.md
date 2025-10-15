@@ -225,6 +225,102 @@ backend:
           agent: "testing"
           comment: "✅ PASSED - Verified that contest spots_left decreases correctly when users join contests. Tested with Mega Contest: spots decreased from 23455 to 23454 after joining."
 
+  - task: "POST /api/auth/send-otp endpoint"
+    implemented: true
+    working: true
+    file: "/app/backend/routes/auth.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "✅ PASSED - Successfully sends OTP to phone number 8888888888. Returns OTP code in response for testing (should be removed in production). OTP expires in 10 minutes."
+
+  - task: "POST /api/auth/verify-otp endpoint"
+    implemented: true
+    working: true
+    file: "/app/backend/routes/auth.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "✅ PASSED - Successfully verifies OTP and creates/logs in user. Returns JWT access token and user data including wallet balance. Creates new user if doesn't exist."
+
+  - task: "POST /api/wallet/wallet/add-money endpoint"
+    implemented: true
+    working: true
+    file: "/app/backend/routes/wallet.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "✅ PASSED - Successfully adds ₹500 to wallet with JWT authentication. Updates user balance and creates transaction record. Returns new balance and transaction details."
+
+  - task: "GET /api/wallet/wallet/balance endpoint"
+    implemented: true
+    working: true
+    file: "/app/backend/routes/wallet.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "✅ PASSED - Returns current wallet balance with user authentication. Balance matches expected value after add money operation."
+
+  - task: "GET /api/wallet/transactions endpoint"
+    implemented: true
+    working: true
+    file: "/app/backend/routes/wallet.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "✅ PASSED - Returns transaction history with all required fields (id, type, amount, status, description, balance_after, created_at). Shows add money transaction correctly."
+
+  - task: "PUT /api/auth/profile endpoint"
+    implemented: true
+    working: true
+    file: "/app/backend/routes/auth.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "✅ PASSED - Successfully updates user profile with bank details (account number: 1234567890, IFSC: SBIN0001234, holder name: Test User). Required for withdrawal functionality."
+
+  - task: "POST /api/wallet/wallet/withdraw endpoint"
+    implemented: true
+    working: true
+    file: "/app/backend/routes/wallet.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "✅ PASSED - Successfully creates withdrawal request for ₹200. Validates bank details are present, deducts amount from wallet balance, creates withdrawal request and transaction record."
+
+  - task: "GET /api/wallet/wallet/withdrawals endpoint"
+    implemented: true
+    working: true
+    file: "/app/backend/routes/wallet.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "✅ PASSED - Returns withdrawal requests with all required fields (id, amount, status, bank_account_number, created_at). Shows withdrawal request correctly with masked account number."
+
 frontend:
   # No frontend testing performed as per instructions
 
