@@ -9,6 +9,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs'
 
 const MatchesPage = () => {
   const navigate = useNavigate();
+  const { user } = useAuth();
   const [selectedSport, setSelectedSport] = useState('cricket');
   const [matches, setMatches] = useState([]);
   const [loading, setLoading] = useState(true);
