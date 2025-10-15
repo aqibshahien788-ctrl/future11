@@ -37,16 +37,20 @@ const WalletPage = () => {
   const fetchWalletData = async () => {
     try {
       setLoading(true);
-      const [txnResponse, withdrawalsResponse] = await Promise.all([
+      const [txnResponse, withdrawalsResponse, paymentRequestsResponse] = await Promise.all([
         axios.get(`${API}/wallet/transactions`, {
           headers: { Authorization: `Bearer ${token}` }
         }),
         axios.get(`${API}/wallet/withdrawals`, {
           headers: { Authorization: `Bearer ${token}` }
+        }),
+        axios.get(`${API}/payment/payment/my-requests`, {
+          headers: { Authorization: `Bearer ${token}` }
         })
       ]);
       setTransactions(txnResponse.data);
       setWithdrawals(withdrawalsResponse.data);
+      setPaymentRequests(paymentRequestsResponse.data);
     } catch (error) {
       console.error('Error fetching wallet data:', error);
     } finally {
