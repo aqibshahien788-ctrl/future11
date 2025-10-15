@@ -125,7 +125,8 @@ async def verify_otp(otp_data: OTPVerify):
             "name": user.get("name"),
             "email": user.get("email"),
             "wallet_balance": user.get("wallet_balance", 0.0),
-            "is_kyc_verified": user.get("is_kyc_verified", False)
+            "is_kyc_verified": user.get("is_kyc_verified", False),
+            "is_admin": user.get("is_admin", False)
         }
     }
 
