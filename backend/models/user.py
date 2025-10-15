@@ -50,8 +50,10 @@ class UserCreate(BaseModel):
     name: Optional[str] = None
 
 class UserUpdate(BaseModel):
+    username: Optional[str] = None
     name: Optional[str] = None
     email: Optional[EmailStr] = None
+    date_of_birth: Optional[str] = None
     bank_account_number: Optional[str] = None
     bank_ifsc_code: Optional[str] = None
     bank_account_holder_name: Optional[str] = None
