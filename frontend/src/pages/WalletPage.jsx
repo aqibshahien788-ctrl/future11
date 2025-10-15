@@ -24,6 +24,9 @@ const WalletPage = () => {
   const [addAmount, setAddAmount] = useState('');
   const [withdrawAmount, setWithdrawAmount] = useState('');
   const [processing, setProcessing] = useState(false);
+  const [selectedPaymentMethod, setSelectedPaymentMethod] = useState('upi');
+  const [utrNumber, setUtrNumber] = useState('');
+  const [paymentRequests, setPaymentRequests] = useState([]);
 
   const token = localStorage.getItem('future11_token');
 
