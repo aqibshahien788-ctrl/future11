@@ -62,9 +62,14 @@ const MatchesPage = () => {
             </div>
             <div className="flex items-center space-x-4">
               <Button variant="ghost" className="font-semibold">My Contests</Button>
-              <Button variant="ghost" className="font-semibold">Wallet: ₹500</Button>
-              <div className="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center">
-                <span className="text-red-600 font-bold">U</span>
+              <Button variant="ghost" className="font-semibold">
+                Wallet: ₹{user?.wallet_balance?.toFixed(2) || '0.00'}
+              </Button>
+              <div 
+                className="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center cursor-pointer hover:bg-red-200 transition-colors"
+                onClick={() => navigate('/profile')}
+              >
+                <span className="text-red-600 font-bold">{user?.name?.charAt(0) || 'U'}</span>
               </div>
             </div>
           </div>
