@@ -5,7 +5,7 @@ import HomePage from "./pages/HomePage";
 import LoginPage from "./pages/LoginPage";
 import ProfilePage from "./pages/ProfilePage";
 import WalletPage from "./pages/WalletPage";
-import MatchesPage from "./pages/MatchesPage";
+import NewMatchesPage from "./pages/NewMatchesPage";
 import CreateTeamPage from "./pages/CreateTeamPage";
 import ContestsPage from "./pages/ContestsPage";
 import AdminDashboard from "./pages/admin/AdminDashboard";
