@@ -51,6 +51,37 @@ async def get_my_payment_requests(user: dict = Depends(get_current_user)):
     db = get_db()
     
     requests = await db.payment_requests.find(
+
+
+@router.get("/payment-settings/public")
+async def get_public_payment_settings():
+    """Get payment settings for users (public endpoint)"""
+    db = get_db()
+    
+    settings = await db.payment_settings.find_one({})
+    
+    if not settings:
+        return {
+            "upi_id": None,
+            "qr_code_url": None,
+            "bank_name": None,
+            "account_number": None,
+            "ifsc_code": None,
+            "account_holder_name": None,
+            "payment_instructions": "Please contact admin for payment details"
+        }
+    
+    return {
+        "upi_id": settings.get("upi_id"),
+        "qr_code_url": settings.get("qr_code_url"),
+        "bank_name": settings.get("bank_name"),
+        "account_number": settings.get("account_number"),
+        "ifsc_code": settings.get("ifsc_code"),
+        "account_holder_name": settings.get("account_holder_name"),
+        "payment_instructions": settings.get("payment_instructions", "Please contact admin for payment details")
+    }
+
+
         {"user_id": str(user["_id"])}
     ).sort("created_at", -1).limit(50).to_list(50)
     
