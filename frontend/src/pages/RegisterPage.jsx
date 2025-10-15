@@ -142,10 +142,28 @@ const RegisterPage = () => {
                   />
                 </div>
               </div>
+              
+              {/* Age Verification Checkbox */}
+              <div className="flex items-start space-x-3 bg-yellow-50 p-4 rounded-lg border border-yellow-200">
+                <input
+                  type="checkbox"
+                  id="ageVerify"
+                  checked={ageVerified}
+                  onChange={(e) => setAgeVerified(e.target.checked)}
+                  className="mt-1 w-5 h-5 text-red-600 border-gray-300 rounded focus:ring-red-500"
+                />
+                <label htmlFor="ageVerify" className="text-sm text-gray-700 cursor-pointer">
+                  <span className="font-semibold text-red-600">I confirm that I am 18 years or older</span>
+                  <p className="text-xs text-gray-600 mt-1">
+                    Users below 18 years are not allowed to play fantasy sports involving real money.
+                  </p>
+                </label>
+              </div>
+              
               <Button 
                 type="submit" 
                 className="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-6 text-lg"
-                disabled={loading || phoneNumber.length !== 10}
+                disabled={loading || phoneNumber.length !== 10 || !ageVerified}
               >
                 {loading ? 'Sending...' : 'Send OTP'}
               </Button>
