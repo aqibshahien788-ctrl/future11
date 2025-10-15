@@ -199,6 +199,19 @@ const WalletPage = () => {
                   </DialogHeader>
                   <form onSubmit={handleAddMoney} className="space-y-4">
                     <div>
+                      <Label htmlFor="paymentMethod">Payment Method</Label>
+                      <Select value={selectedPaymentMethod} onValueChange={setSelectedPaymentMethod}>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Select payment method" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="upi">UPI</SelectItem>
+                          <SelectItem value="bank_transfer">Bank Transfer</SelectItem>
+                          <SelectItem value="cash">Cash Deposit</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div>
                       <Label htmlFor="addAmount">Amount (₹)</Label>
                       <Input
                         id="addAmount"
@@ -210,6 +223,20 @@ const WalletPage = () => {
                         max="100000"
                       />
                       <p className="text-sm text-gray-600 mt-1">Min: ₹50 | Max: ₹1,00,000</p>
+                    </div>
+                    <div>
+                      <Label htmlFor="utrNumber">UTR/Transaction ID (Optional)</Label>
+                      <Input
+                        id="utrNumber"
+                        value={utrNumber}
+                        onChange={(e) => setUtrNumber(e.target.value)}
+                        placeholder="Enter UTR or transaction reference"
+                      />
+                    </div>
+                    <div className="bg-yellow-50 p-3 rounded text-sm">
+                      <p className="text-yellow-800">
+                        <strong>Note:</strong> Your request will be reviewed by admin. Money will be added to your wallet once approved.
+                      </p>
                     </div>
                     <div className="flex gap-2">
                       {[100, 500, 1000, 5000].map(amt => (
@@ -225,7 +252,7 @@ const WalletPage = () => {
                       ))}
                     </div>
                     <Button type="submit" className="w-full" disabled={processing}>
-                      {processing ? 'Processing...' : 'Add Money'}
+                      {processing ? 'Submitting...' : 'Submit Payment Request'}
                     </Button>
                   </form>
                 </DialogContent>
