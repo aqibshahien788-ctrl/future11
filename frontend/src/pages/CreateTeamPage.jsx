@@ -1,6 +1,6 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { mockMatches, mockPlayers } from '../data/mock';
+import { getMatch, getPlayers, createTeam, getUserId } from '../services/api';
 import { Button } from '../components/ui/button';
 import { Card, CardContent } from '../components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs';
@@ -10,13 +10,39 @@ import { toast } from '../hooks/use-toast';
 const CreateTeamPage = () => {
   const { matchId } = useParams();
   const navigate = useNavigate();
-  const match = mockMatches.find(m => m.id === parseInt(matchId));
-  const players = mockPlayers[parseInt(matchId)] || [];
+  const [match, setMatch] = useState(null);
+  const [players, setPlayers] = useState([]);
+  const [loading, setLoading] = useState(true);
   
   const [selectedPlayers, setSelectedPlayers] = useState([]);
   const [captain, setCaptain] = useState(null);
   const [viceCaptain, setViceCaptain] = useState(null);
   const [selectedRole, setSelectedRole] = useState('all');
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        setLoading(true);
+        const [matchData, playersData] = await Promise.all([
+          getMatch(matchId),
+          getPlayers(matchId)
+        ]);
+        setMatch(matchData);
+        setPlayers(playersData);
+      } catch (error) {
+        console.error('Failed to fetch data:', error);
+        toast({ 
+          title: "Error", 
+          description: "Failed to load match data",
+          variant: "destructive"
+        });
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+  }, [matchId]);
 
   const maxPlayers = 11;
   const maxCredits = 100;
