@@ -255,9 +255,6 @@ const NewMatchesPage = () => {
                     >
                       JOIN CONTEST
                     </Button>
-                    >
-                      JOIN CONTEST
-                    </Button>
                   </div>
                 </CardContent>
               </Card>
