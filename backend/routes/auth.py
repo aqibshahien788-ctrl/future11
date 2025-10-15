@@ -92,13 +92,16 @@ async def verify_otp(otp_data: OTPVerify):
     # Check if user exists
     user = await db.users.find_one({"phone_number": otp_data.phone_number})
     
+    is_new_user = False
     if not user:
         # Create new user
+        is_new_user = True
         user_data = {
             "phone_number": otp_data.phone_number,
             "is_verified": True,
             "wallet_balance": 0.0,
             "is_kyc_verified": False,
+            "is_admin": False,
             "created_at": datetime.utcnow(),
             "updated_at": datetime.utcnow()
         }
@@ -114,9 +117,11 @@ async def verify_otp(otp_data: OTPVerify):
     return {
         "access_token": access_token,
         "token_type": "bearer",
+        "is_new_user": is_new_user,
         "user": {
             "id": str(user["_id"]),
             "phone_number": user["phone_number"],
+            "username": user.get("username"),
             "name": user.get("name"),
             "email": user.get("email"),
             "wallet_balance": user.get("wallet_balance", 0.0),
