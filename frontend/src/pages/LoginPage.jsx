@@ -58,13 +58,45 @@ const LoginPage = () => {
 
     setLoading(true);
     try {
-      await verifyOTP(phoneNumber, otp);
-      toast({ title: "Login Successful", description: "Welcome to Future11!" });
-      navigate('/matches');
+      const result = await verifyOTP(phoneNumber, otp);
+      
+      // Check if user has username, if not ask for it
+      if (!result.user.username) {
+        setIsNewUser(true);
+        setStep(3); // Go to username step
+        toast({ title: "Welcome!", description: "Please set your username to continue" });
+      } else {
+        toast({ title: "Login Successful", description: "Welcome back to Future11!" });
+        navigate('/matches');
+      }
     } catch (error) {
       toast({ 
         title: "Error", 
         description: error.detail || "Invalid OTP",
+        variant: "destructive"
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleSetUsername = async (e) => {
+    e.preventDefault();
+    
+    if (username.length < 3) {
+      toast({ title: "Invalid Username", description: "Username must be at least 3 characters" });
+      return;
+    }
+
+    setLoading(true);
+    try {
+      await updateProfile({ username });
+      toast({ title: "Profile Updated!", description: "Welcome to Future11!" });
+      navigate('/matches');
+    } catch (error) {
+      toast({ 
+        title: "Error", 
+        description: error.detail || "Failed to update username",
         variant: "destructive"
       });
     } finally {
