@@ -21,8 +21,10 @@ class PyObjectId(ObjectId):
 class User(BaseModel):
     id: Optional[PyObjectId] = Field(default_factory=PyObjectId, alias="_id")
     phone_number: str
+    username: Optional[str] = None  # Display name
     name: Optional[str] = None
     email: Optional[EmailStr] = None
+    date_of_birth: Optional[str] = None
     is_verified: bool = False
     is_admin: bool = False  # Admin flag
     wallet_balance: float = 0.0
