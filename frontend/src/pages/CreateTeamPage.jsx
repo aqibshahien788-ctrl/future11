@@ -89,7 +89,7 @@ const CreateTeamPage = () => {
     }
   };
 
-  const handleSaveTeam = () => {
+  const handleSaveTeam = async () => {
     if (selectedPlayers.length !== 11) {
       toast({ title: "Incomplete team", description: "Please select exactly 11 players" });
       return;
@@ -98,8 +98,32 @@ const CreateTeamPage = () => {
       toast({ title: "Select Captain", description: "Please select captain and vice-captain" });
       return;
     }
-    toast({ title: "Team Saved!", description: "Your team has been created successfully" });
-    setTimeout(() => navigate(`/contests/${matchId}`), 1500);
+
+    try {
+      const teamData = {
+        user_id: getUserId(),
+        match_id: matchId,
+        team_name: "My Team",
+        selected_players: selectedPlayers,
+        captain_id: captain,
+        vice_captain_id: viceCaptain,
+        total_credits_used: usedCredits
+      };
+
+      const result = await createTeam(teamData);
+      toast({ title: "Team Saved!", description: "Your team has been created successfully" });
+      
+      // Store team ID in localStorage for contest joining
+      localStorage.setItem('current_team_id', result.teamId);
+      
+      setTimeout(() => navigate(`/contests/${matchId}`), 1500);
+    } catch (error) {
+      toast({ 
+        title: "Error", 
+        description: error.response?.data?.detail || "Failed to save team",
+        variant: "destructive"
+      });
+    }
   };
 
   return (
