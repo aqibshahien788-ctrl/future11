@@ -93,6 +93,14 @@ function AppRoutes() {
           </ProtectedRoute>
         }
       />
+      <Route
+        path="/admin/payments"
+        element={
+          <ProtectedRoute>
+            <AdminPayments />
+          </ProtectedRoute>
+        }
+      />
     </Routes>
   );
 }
