@@ -24,6 +24,7 @@ class User(BaseModel):
     name: Optional[str] = None
     email: Optional[EmailStr] = None
     is_verified: bool = False
+    is_admin: bool = False  # Admin flag
     wallet_balance: float = 0.0
     # Bank details for withdrawals
     bank_account_number: Optional[str] = None
