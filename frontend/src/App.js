@@ -8,6 +8,8 @@ import WalletPage from "./pages/WalletPage";
 import MatchesPage from "./pages/MatchesPage";
 import CreateTeamPage from "./pages/CreateTeamPage";
 import ContestsPage from "./pages/ContestsPage";
+import AdminDashboard from "./pages/admin/AdminDashboard";
+import AdminWithdrawals from "./pages/admin/AdminWithdrawals";
 import { Toaster } from "./components/ui/toaster";
 
 // Protected Route wrapper
