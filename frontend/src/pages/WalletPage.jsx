@@ -353,6 +353,44 @@ const WalletPage = () => {
           </CardContent>
         </Card>
 
+        {/* Payment Requests */}
+        {paymentRequests.length > 0 && (
+          <Card className="mb-6">
+            <CardHeader>
+              <CardTitle>Payment Requests</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-3">
+                {paymentRequests.map((request) => (
+                  <div key={request.id} className="flex items-center justify-between p-4 border rounded-lg">
+                    <div>
+                      <p className="font-semibold">Add Money Request</p>
+                      <p className="text-sm text-gray-600">
+                        {request.payment_method?.toUpperCase()} • {new Date(request.created_at).toLocaleDateString('en-IN', {
+                          day: 'numeric',
+                          month: 'short',
+                          year: 'numeric',
+                          hour: '2-digit',
+                          minute: '2-digit'
+                        })}
+                      </p>
+                      {request.utr_number && (
+                        <p className="text-xs text-gray-500">UTR: {request.utr_number}</p>
+                      )}
+                    </div>
+                    <div className="text-right">
+                      <p className="font-bold text-lg text-blue-600">₹{request.amount.toFixed(2)}</p>
+                      <span className={`text-xs px-2 py-1 rounded-full ${getStatusBadge(request.status)}`}>
+                        {request.status}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
         {/* Withdrawal Requests */}
         {withdrawals.length > 0 && (
           <Card>
