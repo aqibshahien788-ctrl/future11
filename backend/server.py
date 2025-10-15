@@ -7,7 +7,7 @@ import logging
 from pathlib import Path
 
 # Import routes
-from routes import matches, players, contests, teams, contest_entries, auth
+from routes import matches, players, contests, teams, contest_entries, auth, wallet
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
