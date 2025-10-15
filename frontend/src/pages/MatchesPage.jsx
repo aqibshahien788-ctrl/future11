@@ -179,8 +179,9 @@ const MatchesPage = () => {
                 </div>
               </CardContent>
             </Card>
-          ))}
+          )))}
         </div>
+        )}
       </main>
     </div>
   );
