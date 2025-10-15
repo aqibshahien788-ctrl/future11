@@ -7,6 +7,13 @@ import { Trophy, Users, Target, Award, Play } from 'lucide-react';
 
 const HomePage = () => {
   const navigate = useNavigate();
+  const { isAuthenticated } = useAuth();
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      navigate('/matches');
+    }
+  }, [isAuthenticated, navigate]);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-red-600 via-red-500 to-orange-500">
