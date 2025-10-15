@@ -63,20 +63,27 @@ const WalletPage = () => {
     setProcessing(true);
     try {
       await axios.post(
-        `${API}/wallet/wallet/add-money?amount=${amount}&payment_method=upi`,
-        {},
+        `${API}/payment/payment/request-add-money`,
+        {
+          amount: amount,
+          payment_method: selectedPaymentMethod,
+          utr_number: utrNumber
+        },
         { headers: { Authorization: `Bearer ${token}` } }
       );
       
-      toast({ title: "Success!", description: `₹${amount} added to your wallet` });
+      toast({ 
+        title: "Request Submitted!", 
+        description: "Your payment request has been submitted. Money will be added once admin approves." 
+      });
       setAddMoneyOpen(false);
       setAddAmount('');
-      await refreshProfile();
+      setUtrNumber('');
       await fetchWalletData();
     } catch (error) {
       toast({ 
         title: "Error", 
-        description: error.response?.data?.detail || "Failed to add money",
+        description: error.response?.data?.detail || "Failed to submit payment request",
         variant: "destructive"
       });
     } finally {
