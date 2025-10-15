@@ -295,6 +295,8 @@ const CreateTeamPage = () => {
           })}
         </div>
       </main>
+      </>
+      )}
     </div>
   );
 };
