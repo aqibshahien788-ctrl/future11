@@ -69,6 +69,14 @@ function AppRoutes() {
         path="/match/:matchId"
         element={
           <ProtectedRoute>
+            <ContestListPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/match/:matchId/create-team"
+        element={
+          <ProtectedRoute>
             <CreateTeamPage />
           </ProtectedRoute>
         }
