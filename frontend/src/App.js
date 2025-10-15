@@ -76,6 +76,22 @@ function AppRoutes() {
           </ProtectedRoute>
         }
       />
+      <Route
+        path="/admin"
+        element={
+          <ProtectedRoute>
+            <AdminDashboard />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/withdrawals"
+        element={
+          <ProtectedRoute>
+            <AdminWithdrawals />
+          </ProtectedRoute>
+        }
+      />
     </Routes>
   );
 }
