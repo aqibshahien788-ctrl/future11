@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { mockMatches } from '../data/mock';
+import { getMatches } from '../services/api';
 import { Button } from '../components/ui/button';
 import { Card, CardContent, CardHeader } from '../components/ui/card';
 import { Trophy, ChevronRight, Clock, MapPin } from 'lucide-react';
@@ -9,6 +9,24 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs'
 const MatchesPage = () => {
   const navigate = useNavigate();
   const [selectedSport, setSelectedSport] = useState('cricket');
+  const [matches, setMatches] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchMatches = async () => {
+      try {
+        setLoading(true);
+        const data = await getMatches();
+        setMatches(data);
+      } catch (error) {
+        console.error('Failed to fetch matches:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchMatches();
+  }, []);
 
   const formatTime = (dateString) => {
     const date = new Date(dateString);
