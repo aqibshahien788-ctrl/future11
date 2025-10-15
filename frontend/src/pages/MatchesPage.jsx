@@ -62,7 +62,11 @@ const MatchesPage = () => {
             </div>
             <div className="flex items-center space-x-4">
               <Button variant="ghost" className="font-semibold">My Contests</Button>
-              <Button variant="ghost" className="font-semibold">
+              <Button 
+                variant="ghost" 
+                className="font-semibold"
+                onClick={() => navigate('/wallet')}
+              >
                 Wallet: ₹{user?.wallet_balance?.toFixed(2) || '0.00'}
               </Button>
               <div 
