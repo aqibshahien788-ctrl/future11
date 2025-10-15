@@ -22,6 +22,15 @@ const RegisterPage = () => {
   const handleSendOTP = async (e) => {
     e.preventDefault();
     
+    if (!ageVerified) {
+      toast({ 
+        title: "Age Verification Required", 
+        description: "You must be 18 years or older to register",
+        variant: "destructive"
+      });
+      return;
+    }
+    
     if (phoneNumber.length !== 10) {
       toast({ title: "Invalid Phone", description: "Please enter a valid 10-digit phone number" });
       return;
