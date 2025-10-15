@@ -34,6 +34,7 @@ async def health_check():
 
 # Include all feature routers
 api_router.include_router(auth.router, prefix="/auth", tags=["auth"])
+api_router.include_router(wallet.router, prefix="/wallet", tags=["wallet"])
 api_router.include_router(matches.router, tags=["matches"])
 api_router.include_router(players.router, tags=["players"])
 api_router.include_router(contests.router, tags=["contests"])
