@@ -120,7 +120,9 @@ const LoginPage = () => {
           </div>
           <CardTitle className="text-3xl font-black text-gray-900">FUTURE11</CardTitle>
           <p className="text-gray-600 mt-2">
-            {step === 1 ? 'Login or Sign up to continue' : 'Enter OTP to verify'}
+            {step === 1 ? 'Login or Sign up to continue' : 
+             step === 2 ? 'Enter OTP to verify' : 
+             'Set up your profile'}
           </p>
         </CardHeader>
         <CardContent>
