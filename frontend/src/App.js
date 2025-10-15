@@ -113,6 +113,14 @@ function AppRoutes() {
           </ProtectedRoute>
         }
       />
+      <Route
+        path="/admin/contests"
+        element={
+          <ProtectedRoute>
+            <AdminContests />
+          </ProtectedRoute>
+        }
+      />
     </Routes>
   );
 }
