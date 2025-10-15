@@ -65,8 +65,20 @@ const RegisterPage = () => {
 
     setLoading(true);
     try {
-      await verifyOTP(phoneNumber, otp);
-      setStep(3); // Always go to username step for registration
+      const result = await verifyOTP(phoneNumber, otp);
+      
+      // Check if user already exists
+      if (!result.is_new_user) {
+        toast({ 
+          title: "Account Already Exists", 
+          description: "This number is already registered. Redirecting to login...",
+          variant: "destructive"
+        });
+        setTimeout(() => navigate('/login'), 2000);
+        return;
+      }
+      
+      setStep(3); // Go to username step for new users
       toast({ title: "Verified!", description: "Please set your username" });
     } catch (error) {
       toast({ 
