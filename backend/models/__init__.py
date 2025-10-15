@@ -5,6 +5,7 @@ from .team import Team, TeamCreate
 from .contest_entry import ContestEntry, ContestEntryCreate
 from .user import User, UserCreate, UserUpdate, OTP, OTPVerify
 from .transaction import Transaction, TransactionCreate, WithdrawalRequest, WithdrawalRequestCreate
+from .payment import PaymentRequest, PaymentRequestCreate
 
 __all__ = [
     'Match', 'MatchCreate',
@@ -13,5 +14,6 @@ __all__ = [
     'Team', 'TeamCreate',
     'ContestEntry', 'ContestEntryCreate',
     'User', 'UserCreate', 'UserUpdate', 'OTP', 'OTPVerify',
-    'Transaction', 'TransactionCreate', 'WithdrawalRequest', 'WithdrawalRequestCreate'
+    'Transaction', 'TransactionCreate', 'WithdrawalRequest', 'WithdrawalRequestCreate',
+    'PaymentRequest', 'PaymentRequestCreate'
 ]
