@@ -136,6 +136,7 @@ async def get_profile(user: dict = Depends(get_current_user)):
     return {
         "id": str(user["_id"]),
         "phone_number": user["phone_number"],
+        "username": user.get("username"),
         "name": user.get("name"),
         "email": user.get("email"),
         "wallet_balance": user.get("wallet_balance", 0.0),
@@ -145,6 +146,7 @@ async def get_profile(user: dict = Depends(get_current_user)):
         "upi_id": user.get("upi_id"),
         "pan_number": user.get("pan_number"),
         "is_kyc_verified": user.get("is_kyc_verified", False),
+        "is_admin": user.get("is_admin", False),
         "created_at": user["created_at"].isoformat() if user.get("created_at") else None
     }
 
