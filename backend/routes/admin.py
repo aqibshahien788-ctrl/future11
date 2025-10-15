@@ -307,6 +307,58 @@ async def admin_approve_payment(
     
     await db.transactions.insert_one(transaction_data)
     
+
+
+# Payment Settings Management
+@router.get("/payment-settings")
+async def get_payment_settings(admin: dict = Depends(verify_admin)):
+    """Get payment settings for manual payments"""
+    db = get_db()
+    
+    settings = await db.payment_settings.find_one({})
+    
+    if not settings:
+        return {
+            "upi_id": None,
+            "qr_code_url": None,
+            "bank_name": None,
+            "account_number": None,
+            "ifsc_code": None,
+            "account_holder_name": None,
+            "payment_instructions": None
+        }
+    
+    return {
+        "upi_id": settings.get("upi_id"),
+        "qr_code_url": settings.get("qr_code_url"),
+        "bank_name": settings.get("bank_name"),
+        "account_number": settings.get("account_number"),
+        "ifsc_code": settings.get("ifsc_code"),
+        "account_holder_name": settings.get("account_holder_name"),
+        "payment_instructions": settings.get("payment_instructions")
+    }
+
+@router.put("/payment-settings")
+async def update_payment_settings(
+    settings: PaymentSettingsUpdate,
+    admin: dict = Depends(verify_admin)
+):
+    """Update payment settings"""
+    db = get_db()
+    
+    settings_dict = settings.model_dump(exclude_unset=True)
+    settings_dict["updated_at"] = datetime.utcnow()
+    
+    # Upsert payment settings
+    result = await db.payment_settings.update_one(
+        {},
+        {"$set": settings_dict},
+        upsert=True
+    )
+    
+    return {"message": "Payment settings updated successfully"}
+
+
     return {"message": "Payment approved and money added to wallet"}
 
 @router.put("/payments/{payment_id}/reject")
