@@ -9,9 +9,11 @@ import WalletPage from "./pages/WalletPage";
 import NewMatchesPage from "./pages/NewMatchesPage";
 import CreateTeamPage from "./pages/CreateTeamPage";
 import ContestsPage from "./pages/ContestsPage";
+import ContestListPage from "./pages/ContestListPage";
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import AdminWithdrawals from "./pages/admin/AdminWithdrawals";
 import AdminPayments from "./pages/admin/AdminPayments";
+import AdminContests from "./pages/admin/AdminContests";
 import { Toaster } from "./components/ui/toaster";
 
 // Protected Route wrapper
