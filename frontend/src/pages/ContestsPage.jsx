@@ -106,8 +106,17 @@ const ContestsPage = () => {
           <p className="text-gray-600 mt-1">Join contests and compete with other players</p>
         </div>
 
-        <div className="space-y-4">
-          {mockContests.map((contest) => (
+        {loading ? (
+          <div className="text-center py-12">
+            <p className="text-gray-600">Loading contests...</p>
+          </div>
+        ) : contests.length === 0 ? (
+          <div className="text-center py-12">
+            <p className="text-gray-600">No contests available for this match</p>
+          </div>
+        ) : (
+          <div className="space-y-4">
+            {contests.map((contest) => (
             <Card key={contest.id} className="hover:shadow-lg transition-all duration-200 border-2">
               <CardContent className="p-6">
                 <div className="flex items-start justify-between mb-4">
