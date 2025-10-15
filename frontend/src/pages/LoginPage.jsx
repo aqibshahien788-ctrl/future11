@@ -149,7 +149,7 @@ const LoginPage = () => {
                 {loading ? 'Sending...' : 'Send OTP'}
               </Button>
             </form>
-          ) : (
+          ) : step === 2 ? (
             <form onSubmit={handleVerifyOTP} className="space-y-4">
               <div>
                 <Label htmlFor="otp">Enter OTP</Label>
