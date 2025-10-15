@@ -112,7 +112,7 @@ def get_auth_headers():
 def test_add_money_to_wallet():
     """Test adding ₹500 to wallet"""
     try:
-        add_money_data = {
+        params = {
             "amount": 500.0,
             "payment_method": "upi",
             "payment_gateway_id": "test_payment_123"
@@ -120,7 +120,7 @@ def test_add_money_to_wallet():
         
         response = requests.post(
             f"{API_BASE}/wallet/wallet/add-money", 
-            json=add_money_data,
+            params=params,
             headers=get_auth_headers(),
             timeout=10
         )
