@@ -128,22 +128,32 @@ const CreateTeamPage = () => {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <header className="bg-white shadow-sm sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-4 py-4">
-          <div className="flex justify-between items-center">
-            <div className="flex items-center space-x-4">
-              <Button variant="ghost" size="icon" onClick={() => navigate('/matches')}>
-                <ArrowLeft className="w-5 h-5" />
-              </Button>
-              <div>
-                <h1 className="text-xl font-bold">{match?.team1} vs {match?.team2}</h1>
-                <p className="text-sm text-gray-600">{match?.matchType} • {match?.venue}</p>
+      {loading ? (
+        <div className="flex items-center justify-center min-h-screen">
+          <p className="text-gray-600">Loading...</p>
+        </div>
+      ) : !match ? (
+        <div className="flex items-center justify-center min-h-screen">
+          <p className="text-gray-600">Match not found</p>
+        </div>
+      ) : (
+        <>
+          {/* Header */}
+          <header className="bg-white shadow-sm sticky top-0 z-50">
+            <div className="max-w-7xl mx-auto px-4 py-4">
+              <div className="flex justify-between items-center">
+                <div className="flex items-center space-x-4">
+                  <Button variant="ghost" size="icon" onClick={() => navigate('/matches')}>
+                    <ArrowLeft className="w-5 h-5" />
+                  </Button>
+                  <div>
+                    <h1 className="text-xl font-bold">{match?.team1} vs {match?.team2}</h1>
+                    <p className="text-sm text-gray-600">{match?.matchType} • {match?.venue}</p>
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
-        </div>
-      </header>
+          </header>
 
       {/* Team Stats Bar */}
       <div className="bg-white border-b sticky top-[72px] z-40">
