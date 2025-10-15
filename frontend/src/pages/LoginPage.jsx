@@ -10,13 +10,15 @@ import { toast } from '../hooks/use-toast';
 
 const LoginPage = () => {
   const navigate = useNavigate();
-  const { sendOTP, verifyOTP } = useAuth();
+  const { sendOTP, verifyOTP, updateProfile } = useAuth();
   
-  const [step, setStep] = useState(1); // 1: phone, 2: OTP
+  const [step, setStep] = useState(1); // 1: phone, 2: OTP, 3: username
   const [phoneNumber, setPhoneNumber] = useState('');
   const [otp, setOtp] = useState('');
+  const [username, setUsername] = useState('');
   const [loading, setLoading] = useState(false);
   const [otpData, setOtpData] = useState(null);
+  const [isNewUser, setIsNewUser] = useState(false);
 
   const handleSendOTP = async (e) => {
     e.preventDefault();
