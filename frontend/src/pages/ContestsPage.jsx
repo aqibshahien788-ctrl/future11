@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { mockMatches, mockContests } from '../data/mock';
+import { getMatch, getContests, joinContest, getUserId } from '../services/api';
 import { Button } from '../components/ui/button';
 import { Card, CardContent, CardHeader } from '../components/ui/card';
 import { Trophy, Users, ArrowLeft, TrendingUp } from 'lucide-react';
@@ -9,13 +9,68 @@ import { toast } from '../hooks/use-toast';
 const ContestsPage = () => {
   const { matchId } = useParams();
   const navigate = useNavigate();
-  const match = mockMatches.find(m => m.id === parseInt(matchId));
+  const [match, setMatch] = useState(null);
+  const [contests, setContests] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-  const handleJoinContest = (contest) => {
-    toast({ 
-      title: "Contest Joined!", 
-      description: `You have successfully joined ${contest.name}` 
-    });
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        setLoading(true);
+        const [matchData, contestsData] = await Promise.all([
+          getMatch(matchId),
+          getContests(matchId)
+        ]);
+        setMatch(matchData);
+        setContests(contestsData);
+      } catch (error) {
+        console.error('Failed to fetch data:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+  }, [matchId]);
+
+  const handleJoinContest = async (contest) => {
+    try {
+      const teamId = localStorage.getItem('current_team_id');
+      
+      if (!teamId) {
+        toast({ 
+          title: "No Team Found", 
+          description: "Please create a team first",
+          variant: "destructive"
+        });
+        navigate(`/match/${matchId}`);
+        return;
+      }
+
+      const entryData = {
+        user_id: getUserId(),
+        contest_id: contest.id,
+        team_id: teamId,
+        match_id: matchId
+      };
+
+      await joinContest(entryData);
+      
+      toast({ 
+        title: "Contest Joined!", 
+        description: `You have successfully joined ${contest.name}` 
+      });
+
+      // Refresh contests to update spots
+      const updatedContests = await getContests(matchId);
+      setContests(updatedContests);
+    } catch (error) {
+      toast({ 
+        title: "Error", 
+        description: error.response?.data?.detail || "Failed to join contest",
+        variant: "destructive"
+      });
+    }
   };
 
   return (
