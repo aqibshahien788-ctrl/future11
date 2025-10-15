@@ -104,8 +104,17 @@ const MatchesPage = () => {
           <p className="text-gray-600 mt-1">Select a match to create your team</p>
         </div>
 
-        <div className="space-y-4">
-          {mockMatches.map((match) => (
+        {loading ? (
+          <div className="text-center py-12">
+            <p className="text-gray-600">Loading matches...</p>
+          </div>
+        ) : matches.length === 0 ? (
+          <div className="text-center py-12">
+            <p className="text-gray-600">No upcoming matches available</p>
+          </div>
+        ) : (
+          <div className="space-y-4">
+            {matches.map((match) => (
             <Card 
               key={match.id} 
               className="hover:shadow-lg transition-all duration-200 cursor-pointer border-2 hover:border-red-200"
