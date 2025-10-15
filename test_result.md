@@ -101,3 +101,146 @@
 #====================================================================================================
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
+
+user_problem_statement: "Test the Future11 fantasy app backend APIs comprehensively"
+
+backend:
+  - task: "GET /api/matches endpoint"
+    implemented: true
+    working: true
+    file: "/app/backend/routes/matches.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "✅ PASSED - Returns list of upcoming matches with all required fields (id, team1, team2, team1Short, team2Short, matchType, startTime, venue, status). Found 3 matches in test."
+
+  - task: "GET /api/matches/{match_id} endpoint"
+    implemented: true
+    working: true
+    file: "/app/backend/routes/matches.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "✅ PASSED - Returns specific match by ID with all required fields. Tested with match ID 68f00f2b36127be6f795c109 (India vs Australia)."
+
+  - task: "GET /api/players/{match_id} endpoint"
+    implemented: true
+    working: true
+    file: "/app/backend/routes/players.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "✅ PASSED - Returns players for a match with all required fields (id, name, role, team, credits, points). Found 15 players for the test match."
+
+  - task: "GET /api/contests/{match_id} endpoint"
+    implemented: true
+    working: true
+    file: "/app/backend/routes/contests.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "✅ PASSED - Returns contests for a match with all required fields (id, name, prizePool, entry, spots, spotsLeft, winners, firstPrize, type). Found 4 contests for the test match."
+
+  - task: "POST /api/teams endpoint"
+    implemented: true
+    working: true
+    file: "/app/backend/routes/teams.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "✅ PASSED - Successfully creates team with user_id: test_user_123, match_id, team_name: Test Team, 11 selected players, captain_id, vice_captain_id, total_credits_used: 100.0. Returns teamId in response."
+
+  - task: "GET /api/teams/user/{user_id} endpoint"
+    implemented: true
+    working: true
+    file: "/app/backend/routes/teams.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "✅ PASSED - Returns teams for user test_user_123 with all required fields (id, matchId, teamName, selectedPlayers, captainId, viceCaptainId, totalCreditsUsed, createdAt)."
+
+  - task: "POST /api/contest-entries endpoint"
+    implemented: true
+    working: true
+    file: "/app/backend/routes/contest_entries.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "✅ PASSED - Successfully joins contest with user_id: test_user_123, contest_id, team_id, match_id. Returns entryId in response. Contest spots_left decreases correctly from 23455 to 23454."
+
+  - task: "GET /api/contest-entries/user/{user_id} endpoint"
+    implemented: true
+    working: true
+    file: "/app/backend/routes/contest_entries.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "✅ PASSED - Returns contest entries for user test_user_123 with all required fields (id, contestId, teamId, matchId, joinedAt)."
+
+  - task: "API Health Check"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "✅ PASSED - Health check endpoint /api/health returns status: healthy and service: Future11 API."
+
+  - task: "Contest Spots Decrease Functionality"
+    implemented: true
+    working: true
+    file: "/app/backend/routes/contest_entries.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "✅ PASSED - Verified that contest spots_left decreases correctly when users join contests. Tested with Mega Contest: spots decreased from 23455 to 23454 after joining."
+
+frontend:
+  # No frontend testing performed as per instructions
+
+metadata:
+  created_by: "testing_agent"
+  version: "1.0"
+  test_sequence: 1
+  run_ui: false
+
+test_plan:
+  current_focus:
+    - "All backend API endpoints tested and working"
+  stuck_tasks: []
+  test_all: true
+  test_priority: "high_first"
+
+agent_communication:
+    - agent: "testing"
+      message: "Comprehensive backend API testing completed successfully. All 10 critical endpoints are working correctly with 100% success rate. Database seeding was performed before testing. All endpoints return proper JSON responses with required fields. Contest functionality including spots decrease is working correctly. Backend is fully functional and ready for production use."
