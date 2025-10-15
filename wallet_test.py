@@ -234,13 +234,13 @@ def test_update_profile_with_bank_details():
 def test_withdraw_money():
     """Test withdrawing ₹200 from wallet"""
     try:
-        withdraw_data = {
+        params = {
             "amount": 200.0
         }
         
         response = requests.post(
             f"{API_BASE}/wallet/wallet/withdraw",
-            json=withdraw_data,
+            params=params,
             headers=get_auth_headers(),
             timeout=10
         )
