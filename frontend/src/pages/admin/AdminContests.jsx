@@ -58,7 +58,7 @@ const AdminContests = () => {
     e.preventDefault();
     
     if (!formData.match_id) {
-      toast({ title: \"Error\", description: \"Please select a match\", variant: \"destructive\" });
+      toast({ title: "Error", description: "Please select a match", variant: "destructive" });
       return;
     }
 
@@ -79,7 +79,7 @@ const AdminContests = () => {
         { headers: { Authorization: `Bearer ${token}` } }
       );
 
-      toast({ title: \"Success\", description: \"Contest created successfully\" });
+      toast({ title: "Success", description: "Contest created successfully" });
       setCreateOpen(false);
       setFormData({
         match_id: '',
@@ -94,9 +94,9 @@ const AdminContests = () => {
       await fetchData();
     } catch (error) {
       toast({ 
-        title: \"Error\", 
-        description: error.response?.data?.detail || \"Failed to create contest\",
-        variant: \"destructive\"
+        title: "Error", 
+        description: error.response?.data?.detail || "Failed to create contest",
+        variant: "destructive"
       });
     } finally {
       setProcessing(false);
