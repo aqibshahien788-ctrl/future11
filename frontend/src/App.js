@@ -57,7 +57,7 @@ function AppRoutes() {
         path="/matches"
         element={
           <ProtectedRoute>
-            <MatchesPage />
+            <NewMatchesPage />
           </ProtectedRoute>
         }
       />
