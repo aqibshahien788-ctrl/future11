@@ -31,12 +31,21 @@ const HomePage = () => {
             </div>
             <h1 className="text-3xl font-black text-white tracking-tight">FUTURE11</h1>
           </div>
-          <Button 
-            onClick={() => navigate('/matches')}
-            className="bg-white text-red-600 hover:bg-gray-100 font-bold px-6 py-2 rounded-lg"
-          >
-            LOGIN
-          </Button>
+          <div className="flex items-center space-x-3">
+            <Button 
+              onClick={() => navigate('/login')}
+              variant="outline"
+              className="bg-white text-red-600 hover:bg-gray-100 font-bold px-6 py-2 rounded-lg border-2 border-white"
+            >
+              LOGIN
+            </Button>
+            <Button 
+              onClick={() => navigate('/register')}
+              className="bg-green-600 hover:bg-green-700 text-white font-bold px-6 py-2 rounded-lg"
+            >
+              REGISTER
+            </Button>
+          </div>
         </div>
       </header>
 
