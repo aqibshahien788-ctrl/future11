@@ -17,6 +17,7 @@ const RegisterPage = () => {
   const [otp, setOtp] = useState('');
   const [username, setUsername] = useState('');
   const [loading, setLoading] = useState(false);
+  const [ageVerified, setAgeVerified] = useState(false);
 
   const handleSendOTP = async (e) => {
     e.preventDefault();
