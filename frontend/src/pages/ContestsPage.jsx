@@ -191,8 +191,9 @@ const ContestsPage = () => {
                 </div>
               </CardContent>
             </Card>
-          ))}
+          )))}
         </div>
+        )}
       </main>
     </div>
   );
