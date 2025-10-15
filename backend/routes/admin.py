@@ -195,123 +195,123 @@ async def admin_approve_kyc(user_id: str, admin: dict = Depends(verify_admin)):
 
 
 # Payment Request Management
-@router.get(\"/payments/pending\")
+@router.get("/payments/pending")
 async def admin_get_pending_payments(admin: dict = Depends(verify_admin)):
-    \"\"\"Get all pending payment requests\"\"\"
+    """Get all pending payment requests"""
     db = get_db()
     
     payments = await db.payment_requests.find(
-        {\"status\": \"pending\"}
-    ).sort(\"created_at\", -1).to_list(100)
+        {"status": "pending"}
+    ).sort("created_at", -1).to_list(100)
     
     result = []
     for payment in payments:
         # Get user details
-        user = await db.users.find_one({\"_id\": ObjectId(payment[\"user_id\"])})
+        user = await db.users.find_one({"_id": ObjectId(payment["user_id"])})
         
         result.append({
-            \"id\": str(payment[\"_id\"]),
-            \"user_id\": payment[\"user_id\"],
-            \"user_name\": user.get(\"name\") if user else None,
-            \"user_phone\": user.get(\"phone_number\") if user else None,
-            \"amount\": payment[\"amount\"],
-            \"payment_method\": payment[\"payment_method\"],
-            \"utr_number\": payment.get(\"utr_number\"),
-            \"payment_proof\": payment.get(\"payment_proof\"),
-            \"status\": payment[\"status\"],
-            \"created_at\": payment[\"created_at\"].isoformat()
+            "id": str(payment["_id"]),
+            "user_id": payment["user_id"],
+            "user_name": user.get("name") if user else None,
+            "user_phone": user.get("phone_number") if user else None,
+            "amount": payment["amount"],
+            "payment_method": payment["payment_method"],
+            "utr_number": payment.get("utr_number"),
+            "payment_proof": payment.get("payment_proof"),
+            "status": payment["status"],
+            "created_at": payment["created_at"].isoformat()
         })
     
     return result
 
-@router.put(\"/payments/{payment_id}/approve\")
+@router.put("/payments/{payment_id}/approve")
 async def admin_approve_payment(
     payment_id: str,
     admin_notes: Optional[str] = None,
     admin: dict = Depends(verify_admin)
 ):
-    \"\"\"Approve payment request and add money to wallet\"\"\"
+    """Approve payment request and add money to wallet"""
     db = get_db()
     
     if not ObjectId.is_valid(payment_id):
-        raise HTTPException(status_code=400, detail=\"Invalid payment ID\")
+        raise HTTPException(status_code=400, detail="Invalid payment ID")
     
-    payment = await db.payment_requests.find_one({\"_id\": ObjectId(payment_id)})
+    payment = await db.payment_requests.find_one({"_id": ObjectId(payment_id)})
     
     if not payment:
-        raise HTTPException(status_code=404, detail=\"Payment request not found\")
+        raise HTTPException(status_code=404, detail="Payment request not found")
     
-    if payment[\"status\"] != \"pending\":
-        raise HTTPException(status_code=400, detail=\"Payment already processed\")
+    if payment["status"] != "pending":
+        raise HTTPException(status_code=400, detail="Payment already processed")
     
     # Get user and current balance
-    user = await db.users.find_one({\"_id\": ObjectId(payment[\"user_id\"])})
-    current_balance = user.get(\"wallet_balance\", 0.0)
-    new_balance = current_balance + payment[\"amount\"]
+    user = await db.users.find_one({"_id": ObjectId(payment["user_id"])})
+    current_balance = user.get("wallet_balance", 0.0)
+    new_balance = current_balance + payment["amount"]
     
     # Update payment request status
     await db.payment_requests.update_one(
-        {\"_id\": ObjectId(payment_id)},
-        {\"$set\": {
-            \"status\": \"approved\",
-            \"processed_at\": datetime.utcnow(),
-            \"admin_notes\": admin_notes
+        {"_id": ObjectId(payment_id)},
+        {"$set": {
+            "status": "approved",
+            "processed_at": datetime.utcnow(),
+            "admin_notes": admin_notes
         }}
     )
     
     # Update user wallet
     await db.users.update_one(
-        {\"_id\": ObjectId(payment[\"user_id\"])},
-        {\"$set\": {\"wallet_balance\": new_balance, \"updated_at\": datetime.utcnow()}}
+        {"_id": ObjectId(payment["user_id"])},
+        {"$set": {"wallet_balance": new_balance, "updated_at": datetime.utcnow()}}
     )
     
     # Create transaction record
     transaction_data = {
-        \"user_id\": payment[\"user_id\"],
-        \"transaction_type\": \"credit\",
-        \"amount\": payment[\"amount\"],
-        \"payment_method\": payment[\"payment_method\"],
-        \"status\": \"success\",
-        \"description\": f\"Money added to wallet via {payment['payment_method']} (Manual approval)\",
-        \"balance_after\": new_balance,
-        \"created_at\": datetime.utcnow()
+        "user_id": payment["user_id"],
+        "transaction_type": "credit",
+        "amount": payment["amount"],
+        "payment_method": payment["payment_method"],
+        "status": "success",
+        "description": f"Money added to wallet via {payment['payment_method']} (Manual approval)",
+        "balance_after": new_balance,
+        "created_at": datetime.utcnow()
     }
     
     await db.transactions.insert_one(transaction_data)
     
-    return {\"message\": \"Payment approved and money added to wallet\"}
+    return {"message": "Payment approved and money added to wallet"}
 
-@router.put(\"/payments/{payment_id}/reject\")
+@router.put("/payments/{payment_id}/reject")
 async def admin_reject_payment(
     payment_id: str,
     admin_notes: str,
     admin: dict = Depends(verify_admin)
 ):
-    \"\"\"Reject payment request\"\"\"
+    """Reject payment request"""
     db = get_db()
     
     if not ObjectId.is_valid(payment_id):
-        raise HTTPException(status_code=400, detail=\"Invalid payment ID\")
+        raise HTTPException(status_code=400, detail="Invalid payment ID")
     
-    payment = await db.payment_requests.find_one({\"_id\": ObjectId(payment_id)})
+    payment = await db.payment_requests.find_one({"_id": ObjectId(payment_id)})
     
     if not payment:
-        raise HTTPException(status_code=404, detail=\"Payment request not found\")
+        raise HTTPException(status_code=404, detail="Payment request not found")
     
-    if payment[\"status\"] != \"pending\":
-        raise HTTPException(status_code=400, detail=\"Payment already processed\")
+    if payment["status"] != "pending":
+        raise HTTPException(status_code=400, detail="Payment already processed")
     
     # Update payment request status
     await db.payment_requests.update_one(
-        {\"_id\": ObjectId(payment_id)},
-        {\"$set\": {
-            \"status\": \"rejected\",
-            \"processed_at\": datetime.utcnow(),
-            \"admin_notes\": admin_notes
+        {"_id": ObjectId(payment_id)},
+        {"$set": {
+            "status": "rejected",
+            "processed_at": datetime.utcnow(),
+            "admin_notes": admin_notes
         }}
     )
     
-    return {\"message\": \"Payment request rejected\"}
+    return {"message": "Payment request rejected"}
 
 
 # Withdrawal Management
