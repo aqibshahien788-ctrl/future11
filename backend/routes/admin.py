@@ -128,6 +128,32 @@ async def admin_create_contest(contest: ContestCreate, admin: dict = Depends(ver
     }
 
 @router.put("/contests/{contest_id}")
+
+@router.get("/contests/all")
+async def admin_get_all_contests(admin: dict = Depends(verify_admin)):
+    """Get all contests"""
+    db = get_db()
+    
+    contests = await db.contests.find({}).sort("created_at", -1).to_list(1000)
+    
+    result = []
+    for contest in contests:
+        result.append({
+            "id": str(contest["_id"]),
+            "match_id": contest["match_id"],
+            "name": contest["name"],
+            "prizePool": contest["prize_pool"],
+            "entry": contest["entry_fee"],
+            "spots": contest["spots"],
+            "spotsLeft": contest["spots_left"],
+            "winners": contest["winners"],
+            "firstPrize": contest["first_prize"],
+            "type": contest["type"]
+        })
+    
+    return result
+
+
 async def admin_update_contest(
     contest_id: str,
     update_data: dict,
