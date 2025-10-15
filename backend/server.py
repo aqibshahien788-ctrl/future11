@@ -33,6 +33,7 @@ async def health_check():
     return {"status": "healthy", "service": "Future11 API"}
 
 # Include all feature routers
+api_router.include_router(auth.router, prefix="/auth", tags=["auth"])
 api_router.include_router(matches.router, tags=["matches"])
 api_router.include_router(players.router, tags=["players"])
 api_router.include_router(contests.router, tags=["contests"])
