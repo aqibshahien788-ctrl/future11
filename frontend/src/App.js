@@ -10,6 +10,7 @@ import CreateTeamPage from "./pages/CreateTeamPage";
 import ContestsPage from "./pages/ContestsPage";
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import AdminWithdrawals from "./pages/admin/AdminWithdrawals";
+import AdminPayments from "./pages/admin/AdminPayments";
 import { Toaster } from "./components/ui/toaster";
 
 // Protected Route wrapper
