@@ -188,6 +188,33 @@ const LoginPage = () => {
                 Change Phone Number
               </Button>
             </form>
+          ) : (
+            <form onSubmit={handleSetUsername} className="space-y-4">
+              <div>
+                <Label htmlFor="username">Choose Username</Label>
+                <div className="relative mt-2">
+                  <Input
+                    id="username"
+                    type="text"
+                    placeholder="Enter your username"
+                    value={username}
+                    onChange={(e) => setUsername(e.target.value)}
+                    className="text-lg"
+                    minLength={3}
+                  />
+                </div>
+                <p className="text-sm text-gray-600 mt-2">
+                  Username must be at least 3 characters
+                </p>
+              </div>
+              <Button 
+                type="submit" 
+                className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-6 text-lg"
+                disabled={loading || username.length < 3}
+              >
+                {loading ? 'Setting up...' : 'Complete Setup'}
+              </Button>
+            </form>
           )}
         </CardContent>
       </Card>
